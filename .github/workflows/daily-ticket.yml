@@ -1,0 +1,34 @@
+name: daily-ticket
+on:
+  schedule:
+    - cron: "0 20 * * 0-4"   # about 7am Monday to Friday in Sydney (daylight time)
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "Ticket number 1-40 (blank = today's)"
+        required: false
+permissions:
+  contents: read
+  issues: write
+jobs:
+  ticket:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DAY: ${{ inputs.day }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install tzdata
+      - name: Open the ticket
+        run: |
+          python agent/daily_ticket.py ${DAY:+--day "$DAY"} > ticket.md
+          if [ ! -s ticket.md ]; then echo "No ticket today"; exit 0; fi
+          title=$(head -n 1 ticket.md | sed 's/^# //')
+          if gh issue list --state all --limit 200 --json title --jq '.[].title' | grep -Fxq "$title"; then
+            echo "Ticket already exists"; exit 0
+          fi
+          tail -n +2 ticket.md > body.md
+          gh issue create --title "$title" --body-file body.md

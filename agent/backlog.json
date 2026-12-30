@@ -1,0 +1,282 @@
+[
+ {
+  "type": "Onboarding",
+  "title": "Get the suite running",
+  "task": "Clone, create a virtual environment, install, run pytest headed and headless.",
+  "python": "venv, pip, running modules",
+  "question": "How is Playwright's Python pytest plugin different from the Node test runner?"
+ },
+ {
+  "type": "Story",
+  "title": "Explore the claims rules",
+  "task": "Read app/server.py and write the claim rules as a test condition table.",
+  "python": "dicts, lists, functions",
+  "question": "Which test design techniques did you use and why?"
+ },
+ {
+  "type": "Story",
+  "title": "Locator review",
+  "task": "Add a test that checks remaining limits update after a claim.",
+  "python": "strings and f-strings",
+  "question": "How do you choose between role, label, text and test id locators?"
+ },
+ {
+  "type": "Bug",
+  "title": "Release 1.1: overpayment reported",
+  "task": "Run with DEFECT=limit. Find the failing test and write a bug report as a GitHub issue.",
+  "python": "environment variables",
+  "question": "What makes a bug report actionable?"
+ },
+ {
+  "type": "Story",
+  "title": "Smoke pack",
+  "task": "Decide which tests are smoke, mark them, run only those with -m smoke.",
+  "python": "decorators (using them)",
+  "question": "What belongs in a smoke suite?"
+ },
+ {
+  "type": "Story",
+  "title": "Physio claim journey",
+  "task": "Automate a physio claim end to end through the UI.",
+  "python": "classes and __init__",
+  "question": "Explain the Page Object Model and its trade-offs."
+ },
+ {
+  "type": "Tech debt",
+  "title": "Own the page objects",
+  "task": "Move every locator into page objects and remove repetition.",
+  "python": "methods, properties, type hints",
+  "question": "Where should assertions live?"
+ },
+ {
+  "type": "Story",
+  "title": "Codegen and clean up",
+  "task": "Record a journey with playwright codegen, then rewrite it to project standards.",
+  "python": "imports and packages",
+  "question": "Why is recorded code rarely ready to commit?"
+ },
+ {
+  "type": "Story",
+  "title": "Waiting without sleeps",
+  "task": "Write a test with a delayed API response using route. No fixed waits.",
+  "python": "lambdas and callbacks",
+  "question": "Explain auto-waiting and web-first assertions."
+ },
+ {
+  "type": "Bug",
+  "title": "Release 1.2: early dental claims paid",
+  "task": "Run with DEFECT=waiting. Isolate it, report it, add a UI regression test.",
+  "python": "datetime",
+  "question": "How do you test date boundaries?"
+ },
+ {
+  "type": "Story",
+  "title": "Fixture for a signed-in member",
+  "task": "Use storage state or a token so claim tests skip the login UI. Note that this app uses session storage.",
+  "python": "yield and generators",
+  "question": "What are fixture scopes and when does sharing bite you?"
+ },
+ {
+  "type": "Story",
+  "title": "Data-driven claims",
+  "task": "Drive 10 claim cases from a parametrize list with readable ids.",
+  "python": "list and dict comprehensions",
+  "question": "How do you manage test data?"
+ },
+ {
+  "type": "Story",
+  "title": "Claim factory",
+  "task": "Write a factory fixture that creates claims through the API.",
+  "python": "closures, *args and **kwargs",
+  "question": "API setup or UI setup: how do you decide?"
+ },
+ {
+  "type": "Story",
+  "title": "Parallel safety",
+  "task": "Run with -n 4. Explain why tests do not collide here and when they would.",
+  "python": "processes and shared state",
+  "question": "How do you make tests independent?"
+ },
+ {
+  "type": "Bug",
+  "title": "Release 1.3: double payments",
+  "task": "Run with DEFECT=duplicate. Triage, report severity and priority, verify the fix.",
+  "python": "sets and equality",
+  "question": "Severity versus priority with an example."
+ },
+ {
+  "type": "Story",
+  "title": "API contract checks",
+  "task": "Assert the shape and types of the claim response.",
+  "python": "dataclasses, JSON",
+  "question": "What is the difference between schema and functional API checks?"
+ },
+ {
+  "type": "Story",
+  "title": "Negative auth tests",
+  "task": "Cover bad tokens, missing headers and wrong passwords at API level.",
+  "python": "exceptions",
+  "question": "Which security checks belong in a regression suite?"
+ },
+ {
+  "type": "Story",
+  "title": "Mock the policy service",
+  "task": "Use route.fulfill to show zero remaining limits in the UI.",
+  "python": "json module",
+  "question": "When is mocking the wrong choice?"
+ },
+ {
+  "type": "Story",
+  "title": "Server error handling",
+  "task": "Mock a 500 on submit. Decide what the UI should do and raise any gap.",
+  "python": "try and except",
+  "question": "How do you report a gap when there is no requirement?"
+ },
+ {
+  "type": "Review",
+  "title": "Week 4 pull request review",
+  "task": "Open a pull request with this week's work and review it line by line as a lead would.",
+  "python": "PEP 8, ruff",
+  "question": "How do you review another tester's automation?"
+ },
+ {
+  "type": "Incident",
+  "title": "Debug with traces",
+  "task": "Force a failure, open the trace with playwright show-trace, explain the root cause.",
+  "python": "logging",
+  "question": "Walk me through debugging a test that fails only in CI."
+ },
+ {
+  "type": "Incident",
+  "title": "Flaky test",
+  "task": "Write a deliberately flaky test, run it repeatedly, then fix the cause.",
+  "python": "loops and randomness",
+  "question": "How do you handle flaky tests in a team?"
+ },
+ {
+  "type": "Story",
+  "title": "Configurable environments",
+  "task": "Let the suite target another base URL from a command line option.",
+  "python": "argparse concepts, pytest hooks",
+  "question": "How do you run one suite against several environments?"
+ },
+ {
+  "type": "Story",
+  "title": "Secrets hygiene",
+  "task": "Read credentials from environment variables with safe local defaults.",
+  "python": "os.getenv",
+  "question": "How do you keep secrets and member data out of tests?"
+ },
+ {
+  "type": "Career",
+  "title": "Project README story",
+  "task": "Add your own decisions and trade-offs to the README.",
+  "python": "markdown",
+  "question": "Tell me about a framework you built."
+ },
+ {
+  "type": "Story",
+  "title": "Cross-browser",
+  "task": "Get the GitHub Actions matrix green on all three browsers.",
+  "python": "reading CI logs",
+  "question": "What does WebKit testing prove, and what does it not?"
+ },
+ {
+  "type": "Story",
+  "title": "Mobile viewport",
+  "task": "Add an emulated phone run of the claim journey.",
+  "python": "fixtures overriding config",
+  "question": "Emulation versus real devices."
+ },
+ {
+  "type": "Story",
+  "title": "Readable reports",
+  "task": "Add JUnit XML output and publish it from CI.",
+  "python": "file paths with pathlib",
+  "question": "Which test metrics help a release decision?"
+ },
+ {
+  "type": "Story",
+  "title": "Quality gate",
+  "task": "Make smoke tests run first and block the full run on failure.",
+  "python": "YAML",
+  "question": "Where do tests sit in a delivery pipeline?"
+ },
+ {
+  "type": "Practice",
+  "title": "Coding drill",
+  "task": "Solve: count claims by category, find duplicates, sum benefits. Add unit tests.",
+  "python": "collections.Counter",
+  "question": "Code a duplicate finder and explain its complexity."
+ },
+ {
+  "type": "Story",
+  "title": "Test strategy",
+  "task": "Write a one-page strategy in docs/ for the claims portal.",
+  "python": "none today",
+  "question": "How do you prioritise when time runs out?"
+ },
+ {
+  "type": "Story",
+  "title": "Accessibility checks",
+  "task": "Use aria snapshots and keyboard-only steps on the claim form. Report gaps.",
+  "python": "multi-line strings",
+  "question": "How much accessibility testing can be automated?"
+ },
+ {
+  "type": "Story",
+  "title": "Privacy and security risks",
+  "task": "List health data risks and which tests would cover each.",
+  "python": "none today",
+  "question": "How do you test with sensitive health data?"
+ },
+ {
+  "type": "Story",
+  "title": "Money rounding",
+  "task": "Probe cents and rounding. Raise defects or questions.",
+  "python": "float versus Decimal",
+  "question": "Why are floats risky for money?"
+ },
+ {
+  "type": "Practice",
+  "title": "Release sign-off",
+  "task": "Write a go or no-go summary with open risks.",
+  "python": "none today",
+  "question": "Tell me about a time you pushed back on a release."
+ },
+ {
+  "type": "Interview",
+  "title": "Framework design",
+  "task": "Whiteboard a framework for 500 tests and 5 teams. Record yourself.",
+  "python": "recap",
+  "question": "Design a Playwright Python framework from scratch."
+ },
+ {
+  "type": "Interview",
+  "title": "Live coding",
+  "task": "Automate a new scenario in 30 minutes without notes.",
+  "python": "recap",
+  "question": "Narrate your choices while you code."
+ },
+ {
+  "type": "Interview",
+  "title": "Behavioural stories",
+  "task": "Draft six STAR stories from your own 8 years.",
+  "python": "none today",
+  "question": "Describe a production defect that escaped."
+ },
+ {
+  "type": "Interview",
+  "title": "Mock interview 1",
+  "task": "Answer ten questions from this backlog aloud, timed.",
+  "python": "recap",
+  "question": "Why this role, and why Python?"
+ },
+ {
+  "type": "Interview",
+  "title": "Mock interview 2",
+  "task": "Demo the project in 5 minutes, then take questions.",
+  "python": "recap",
+  "question": "What would you improve next in your framework?"
+ }
+]
